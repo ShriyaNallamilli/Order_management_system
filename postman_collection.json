@@ -1,0 +1,316 @@
+{
+  "info": {
+    "name": "Order Management System",
+    "description": "API collection for Order Management System",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "health"
+          ]
+        },
+        "description": "Check if server is running"
+      }
+    },
+    {
+      "name": "Create Order - Example 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"John Doe\",\n  \"phone\": \"9876543210\",\n  \"items\": [\n    { \"type\": \"Shirt\", \"quantity\": 2 },\n    { \"type\": \"Pants\", \"quantity\": 1 },\n    { \"type\": \"Saree\", \"quantity\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders"
+          ]
+        },
+        "description": "Create a new order with multiple items"
+      }
+    },
+    {
+      "name": "Create Order - Example 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Priya Kumar\",\n  \"phone\": \"9999999999\",\n  \"items\": [\n    { \"type\": \"Saree\", \"quantity\": 2 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders"
+          ]
+        },
+        "description": "Create order for sarees"
+      }
+    },
+    {
+      "name": "Create Order - Example 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Rajesh Singh\",\n  \"phone\": \"8888888888\",\n  \"items\": [\n    { \"type\": \"Pants\", \"quantity\": 3 },\n    { \"type\": \"Shirt\", \"quantity\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders"
+          ]
+        },
+        "description": "Create order for pants and shirt"
+      }
+    },
+    {
+      "name": "Get All Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders"
+          ]
+        },
+        "description": "Get all orders"
+      }
+    },
+    {
+      "name": "Get Orders - Filter by Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/orders?status=RECEIVED",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "RECEIVED"
+            }
+          ]
+        },
+        "description": "Get orders with RECEIVED status"
+      }
+    },
+    {
+      "name": "Get Orders - Filter by Phone",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/orders?phone=9876543210",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders"
+          ],
+          "query": [
+            {
+              "key": "phone",
+              "value": "9876543210"
+            }
+          ]
+        },
+        "description": "Get orders by customer phone number"
+      }
+    },
+    {
+      "name": "Get Orders - Filter by Customer Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/orders?customerName=John",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders"
+          ],
+          "query": [
+            {
+              "key": "customerName",
+              "value": "John"
+            }
+          ]
+        },
+        "description": "Get orders by customer name (partial match)"
+      }
+    },
+    {
+      "name": "Update Order Status - To PROCESSING",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"PROCESSING\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/orders/{{orderId}}/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders",
+            "{{orderId}}",
+            "status"
+          ]
+        },
+        "description": "Update order status to PROCESSING. Replace {{orderId}} with actual order ID"
+      }
+    },
+    {
+      "name": "Update Order Status - To READY",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"READY\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/orders/{{orderId}}/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders",
+            "{{orderId}}",
+            "status"
+          ]
+        },
+        "description": "Update order status to READY. Replace {{orderId}} with actual order ID"
+      }
+    },
+    {
+      "name": "Update Order Status - To DELIVERED",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"DELIVERED\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/orders/{{orderId}}/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders",
+            "{{orderId}}",
+            "status"
+          ]
+        },
+        "description": "Update order status to DELIVERED. Replace {{orderId}} with actual order ID"
+      }
+    },
+    {
+      "name": "Get Dashboard Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/orders/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "orders",
+            "dashboard"
+          ]
+        },
+        "description": "Get dashboard statistics (total orders, revenue, status counts)"
+      }
+    }
+  ]
+}
